@@ -11,7 +11,8 @@
     "superior-init": "bin/superior-init.mjs",
     "superior-sentinel": "bin/superior-sentinel.mjs",
     "superior-doctor": "bin/superior-doctor.mjs"
-    ,"superior-codex": "bin/superior-codex.mjs"
+    ,"superior-codex": "bin/superior-codex.mjs",
+    "superior-tool": "bin/superior-tool.mjs"
   },
   "files": [
     "bin",
