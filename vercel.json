@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "devCommand": "npm run dev",
   "installCommand": "npm install",
+  "crons": [{ "path": "/api/superior/cron/daily", "schedule": "0 3 * * *" }],
   "headers": [
     {
       "source": "/(.*)",

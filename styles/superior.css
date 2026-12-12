@@ -1,0 +1,36 @@
+.superior {
+  --s-bg: #f3f7f5;
+  --s-panel: #ffffff;
+  --s-text: #152d25;
+  --s-muted: #496358;
+  --s-border: #c6d7ce;
+  --s-input-border: #687e72;
+  --s-accent: #086449;
+  --ink: var(--s-text);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .superior {
+    --s-bg: #0b1714;
+    --s-panel: #11231d;
+    --s-text: #edf6f0;
+    --s-muted: #a4beb0;
+    --s-border: #304b3e;
+    --s-input-border: #81998c;
+    --s-accent: #58dfad;
+    color-scheme: dark;
+  }
+}
+.superior input, .superior select, .superior textarea {
+  background: var(--s-panel);
+  color: var(--s-text);
+}
+.superior :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 4px; }
+@media print {
+  .superior { --s-bg: #fff; --s-panel: #fff; --s-text: #111; --s-muted: #333; color: #111; background: #fff; }
+  .superior header, .superior .no-print, .superior > a { display: none !important; }
+  .superior main { max-width: none; padding: 0; }
+  .superior .print-document { border: 0; padding: 0; }
+  .superior h2, .superior h3 { break-after: avoid; }
+  .superior p { orphans: 3; widows: 3; }
+}

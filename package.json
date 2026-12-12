@@ -4,13 +4,27 @@
 	"private": true,
 	"packageManager": "pnpm@9.15.9",
 	"engines": {
-		"node": ">=18"
+		"node": ">=20.19"
 	},
 	"scripts": {
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "eslint . --ext .ts,.tsx || true"
+		"lint": "eslint app components lib utils proxy.ts --ext .ts,.tsx --max-warnings 0",
+		"typecheck": "next typegen && tsc --noEmit",
+		"test": "node scripts/superior/test.mjs",
+		"superior:migrate:dry-run": "node scripts/superior/migrate.mjs --dry-run",
+		"superior:migrate": "node scripts/superior/migrate.mjs --apply",
+		"superior:seed": "node scripts/superior/seed.mjs",
+		"superior:owner": "powershell -NoProfile -File scripts/superior/setup-owner.ps1",
+		"superior:init": "node scripts/superior/init.mjs",
+		"superior:doctor": "node tools/superior-agent/bin/superior-doctor.mjs",
+		"superior:budget": "node scripts/superior/budget.mjs",
+		"superior:test:browser": "playwright test --config playwright.superior.config.ts",
+		"superior:verify-live": "node scripts/superior/verify-live.mjs",
+		"superior:verify-auth": "node scripts/superior/verify-auth.mjs",
+		"superior:configure-auth": "node scripts/superior/configure-auth.mjs",
+		"superior:check": "npm run typecheck && npm run lint && npm test && npm run superior:migrate:dry-run && npm run build && npm run superior:budget"
 	},
 	"dependencies": {
 		"@hookform/resolvers": "^2.9.11",
@@ -18,31 +32,41 @@
 		"@radix-ui/react-select": "^2.3.7",
 		"@react-three/drei": "^10.7.8",
 		"@react-three/fiber": "^9.7.0",
+		"@supabase/ssr": "0.12.0",
+		"@supabase/supabase-js": "2.109.0",
 		"@vercel/analytics": "^2.0.1",
 		"clsx": "^1.2.1",
-		"critters": "^0.0.25",
 		"framer-motion": "^13.1.1",
+		"ipaddr.js": "2.5.0",
 		"lucide-react": "^1.34.0",
-		"next": "^16.2.12",
+		"next": "16.5.1",
 		"react": "^19.2.8",
 		"react-dom": "^19.2.8",
 		"react-hook-form": "^7.45.1",
+		"server-only": "0.0.1",
 		"tailwind-merge": "^1.14.0",
 		"three": "^0.185.1",
-		"zod": "^3.23.2"
+		"ws": "8.23.2",
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
+		"@electric-sql/pglite": "0.6.3",
+		"@playwright/test": "1.66.0",
 		"@types/node": "^20.4.2",
+		"@types/pg": "8.23.1",
 		"@types/react": "^19.2.18",
 		"@types/react-dom": "^19.2.5",
 		"@types/three": "^0.185.0",
+		"@types/ws": "8.18.2",
 		"autoprefixer": "^10.4.14",
-		"eslint": "^8.57.1",
-		"eslint-config-next": "14.2.15",
+		"eslint": "10.17.0",
+		"eslint-config-next": "16.5.1",
+		"pg": "8.23.1",
 		"postcss": "^8.4.24",
 		"prettier": "^3.8.4",
 		"prettier-plugin-tailwindcss": "^0.8.0",
 		"tailwindcss": "^3.4.0",
+		"tsx": "4.23.15",
 		"typescript": "^5.3.3"
 	}
 }

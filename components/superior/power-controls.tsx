@@ -1,0 +1,12 @@
+'use client';
+import { useActionState,useState } from 'react';
+import { calendarToken } from '@/app/(superior)/superior/power/actions';
+import { buttonClass,fieldClass } from './ui';
+export function CalendarLink() {
+  const [state,action,pending]=useActionState(calendarToken,{});
+  return <form action={action} className="space-y-3"><label className="block">Calendar link lifetime, days<input type="number" name="days" min="1" max="365" required defaultValue="90" className={fieldClass}/></label><button className={buttonClass} disabled={pending}>Create subscription link</button>{state.error&&<p role="alert">{state.error}</p>}{state.url&&<p role="status" className="break-all">Copy this private link: <a href={state.url} className="underline">{typeof location==='undefined'?state.url:location.origin+state.url}</a></p>}</form>;
+}
+export function RestoreBackup() {
+  const [status,setStatus]=useState('');const [busy,setBusy]=useState(false);
+  return <form className="space-y-4" onSubmit={async event=>{event.preventDefault();const form=event.currentTarget;const data=new FormData(form);if(data.get('confirm')!=='RESTORE')return;const file=data.get('backup');if(!(file instanceof File)||file.size>10485760){setStatus('Choose a JSON backup no larger than 10 MB.');return;}setBusy(true);setStatus('');try{const response=await fetch('/api/superior/backup',{method:'POST',headers:{'Content-Type':'application/json','X-Superior-Restore':'merge-by-id'},body:await file.text()});const result=await response.json();if(!response.ok)throw new Error(result.error??'Restore failed.');setStatus(`Restored ${result.rows} records. Reload the workspace to view the result.`);}catch(error){setStatus(error instanceof Error?error.message:'Restore unavailable.');}finally{setBusy(false);}}}><label className="block">Backup JSON<input type="file" name="backup" accept="application/json,.json" required className={fieldClass}/></label><p className="text-sm">Restore merges by record ID and can overwrite matching records. Unrelated records remain. Authentication, agent credentials and bearer links are excluded. Export a current backup and stop running timers first.</p><label className="block">Type RESTORE to confirm<input name="confirm" required pattern="RESTORE" autoComplete="off" className={fieldClass}/></label><button className={buttonClass} disabled={busy}>{busy?'Restoring…':'Restore workspace data'}</button><p role="status">{status}</p></form>;
+}

@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import ScrollProgress from "@/components/ui/ScrollProgress";
-import PageTransition from "@/components/layout/PageTransition";
 import "@/styles/globals.css";
-import "@/styles/studio.css";
-import "@/styles/gallery.css";
-import "@/styles/instrument.css";
-import "@/styles/signal-accents.css";
-import "@/styles/dimensional.css";
-import "@/styles/inquiry.css";
-import "@/styles/field-journal.css";
 
 const display = localFont({
   src: "../public/fonts/archivo-latin.woff2",
@@ -87,15 +76,7 @@ export default function RootLayout({
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
       <body className="flex min-h-screen flex-col overflow-x-hidden bg-bond text-ink">
-        <a className="skip-link" href="#main-content">
-          Skip to content
-        </a>
-        <ScrollProgress />
-        <Navbar />
-        <main id="main-content" className="site-main flex-1" tabIndex={-1}>
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

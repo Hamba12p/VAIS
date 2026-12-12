@@ -1,0 +1,27 @@
+{
+  "name": "@vais/superior-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "bin": {
+    "superior-hook": "bin/superior-hook.mjs",
+    "superior-init": "bin/superior-init.mjs",
+    "superior-sentinel": "bin/superior-sentinel.mjs",
+    "superior-doctor": "bin/superior-doctor.mjs"
+    ,"superior-codex": "bin/superior-codex.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  }
+}

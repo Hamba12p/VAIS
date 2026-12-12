@@ -1,0 +1,12 @@
+import { notFound } from 'next/navigation';
+import { requireOwner } from '@/lib/superior/auth';
+import { entityId,pageNumber } from '@/lib/superior/forms';
+import { WorkspaceNav } from '@/components/superior/workspace-nav';
+import { Panel } from '@/components/superior/ui';
+export default async function Sessions({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{page?:string}>}) {
+  const {supabase}=await requireOwner();const {id}=await params;if(!entityId.safeParse(id).success)notFound();const page=pageNumber((await searchParams).page);
+  const [project,sessions]=await Promise.all([supabase.from('superior_projects').select('name').eq('id',id).maybeSingle(),supabase.from('superior_sessions').select('*',{count:'exact'}).eq('project_id',id).order('started_at',{ascending:false}).range((page-1)*30,page*30-1)]);
+  if(project.error||sessions.error)throw new Error('Session history unavailable.');if(!project.data)notFound();
+  const handoffs=sessions.data.length?await supabase.from('superior_handoffs').select('*').in('session_id',sessions.data.map(s=>s.id)).order('created_at',{ascending:false}).limit(100):{data:[],error:null};if(handoffs.error)throw new Error('Handoff history unavailable.');
+  return <div className="space-y-6"><WorkspaceNav/><a className="underline" href={`/superior/projects/${id}`}>Back to {project.data.name}</a><h1 className="text-4xl">Session timeline</h1>{!sessions.data.length&&<Panel><p>No sessions recorded.</p></Panel>}{sessions.data.map(s=><Panel key={s.id} title={`${s.actor} · ${s.status}`}><p className="mb-3 text-sm text-[var(--s-muted)]">{s.branch??'Unknown branch'} · {new Date(s.started_at).toLocaleString('en-GB')} · {s.summary_provenance?.replaceAll('_',' ')??'No summary captured'}</p><p className="whitespace-pre-wrap">{s.summary??'No closing summary recorded.'}</p>{handoffs.data!.filter(h=>h.session_id===s.id).map(h=><details key={h.id} className="mt-4"><summary className="cursor-pointer">Handoff · {h.provenance.replaceAll('_',' ')}</summary><p className="mt-3 whitespace-pre-wrap">{h.summary}</p><h3 className="mt-3 font-semibold">Next steps</h3><p className="whitespace-pre-wrap">{h.next_steps}</p></details>)}</Panel>)}<nav className="flex gap-5" aria-label="Session pages">{page>1&&<a className="underline" href={`?page=${page-1}`}>Previous</a>}{(sessions.count??0)>page*30&&<a className="underline" href={`?page=${page+1}`}>Next</a>}</nav></div>;
+}
