@@ -1,11 +1,13 @@
 import type { Item } from '@/lib/superior/database.types';
 import { moveItem } from '@/app/(superior)/superior/actions';
 import { fieldClass } from './ui';
+import { attention } from '@/lib/superior/workspace-insights';
 function ItemCard({ item }: { item:Item }) {
-  return <article className="rounded-lg border border-[var(--s-border)] bg-[var(--s-panel)] p-4"><a href={`/superior/items/${item.id}`} className="block break-words font-semibold underline">{item.title}</a><p className="my-2 text-xs text-[var(--s-muted)]">{item.kind} · {item.verification_status.replaceAll('_',' ')}{item.due_on && ` · Due ${item.due_on}`}</p><form action={moveItem} className="flex items-end gap-2"><input type="hidden" name="id" value={item.id} /><label className="min-w-0 flex-1 text-xs">Move to<select name="status" defaultValue={item.status} className={fieldClass}>{['backlog','active','blocked','done'].map(s => <option key={s}>{s}</option>)}</select></label><button className="min-h-10 rounded border border-[var(--s-input-border)] px-3 text-xs">Move</button></form></article>;
+  const reason=attention(item);
+  return <article className="s-item-card rounded-lg border border-[var(--s-border)] bg-[var(--s-panel)] p-4" data-tone={reason.tone}><div className="mb-3 flex flex-wrap gap-2"><span className="s-badge" data-kind={item.kind}>{item.kind}</span><span className="s-badge" data-tone={reason.tone}>{reason.label}</span></div><a href={`/superior/items/${item.id}`} className="block break-words py-2 font-semibold underline">{item.title}</a><p className="my-2 text-xs text-[var(--s-muted)]">{item.status} · {item.verification_status.replaceAll('_',' ')}{item.due_on && ` · Due ${item.due_on}`}</p><p className="mb-3 text-xs text-[var(--s-muted)]">Declared weight {item.weight}</p><form action={moveItem} className="flex flex-wrap items-end gap-2"><input type="hidden" name="id" value={item.id} /><label className="min-w-0 flex-1 text-xs">Move to<select name="status" defaultValue={item.status} className={fieldClass}>{['backlog','active','blocked','done'].map(s => <option key={s}>{s}</option>)}</select></label><button className="s-button-secondary">Move</button></form></article>;
 }
-export function ItemViews({ items, view }: { items:Item[];view:string }) {
-  if (!items.length) return <p className="py-8 text-[var(--s-muted)]">No items on this page. Add an item below.</p>;
+export function ItemViews({ items, view, filtered=false }: { items:Item[];view:string;filtered?:boolean }) {
+  if (!items.length) return <div className="s-empty"><p>{filtered?'No items match these filters on this page. Clear the filters or return to an earlier page.':'No items on this page. Add an item below or return to an earlier page.'}</p></div>;
   if (view === 'board') return <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">{['backlog','active','blocked','done'].map(status => <section key={status} aria-label={status} className="space-y-3"><h3 className="text-sm uppercase tracking-wider">{status} ({items.filter(i=>i.status===status).length})</h3>{items.filter(i=>i.status===status).map(item => <ItemCard key={item.id} item={item} />)}</section>)}</div>;
   if (view === 'timeline') {
     const scheduled=items.filter(i=>i.due_on || i.starts_on); const unscheduled=items.filter(i=>!i.due_on && !i.starts_on);
