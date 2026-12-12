@@ -1,0 +1,11 @@
+import './env.mjs';
+import fs from 'node:fs';
+import { createClient } from '@supabase/supabase-js';
+import { captureRepository } from '../../tools/superior-agent/src/facts.mjs';
+const fixture=JSON.parse(fs.readFileSync('.tmp/native-acceptance.json','utf8'));const capture=captureRepository(fixture.root);
+const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const repo=await db.from('superior_repos').select('id,project_id').eq('fingerprint',capture.fingerprint).single();if(repo.error)throw new Error('Native fixture repository not found');
+const [sessions,handoffs,events]=await Promise.all([db.from('superior_sessions').select('id,actor,status,external_session_id,summary_provenance').eq('project_id',repo.data.project_id),db.from('superior_handoffs').select('session_id,summary,next_steps,provenance').eq('project_id',repo.data.project_id),db.from('superior_events').select('kind,actor,provenance').eq('project_id',repo.data.project_id)]);
+if(sessions.error||handoffs.error||events.error)throw new Error('Native evidence lookup failed');
+const result={projectId:repo.data.project_id,sessions:sessions.data.map(s=>({...s,external_session_id:Boolean(s.external_session_id)})),handoffs:handoffs.data.map(h=>({session_id:h.session_id,markerFound:(h.summary+' '+h.next_steps).includes(fixture.marker),provenance:h.provenance})),eventKinds:[...new Set(events.data.map(e=>`${e.kind}:${e.provenance}`))]};
+fs.writeFileSync('.tmp/native-evidence.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

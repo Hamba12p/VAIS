@@ -160,7 +160,7 @@ h2 {
 }
 .brand img {
   width: 23px;
-  height: 25px;
+  height: auto;
 }
 .brand-dot {
   color: var(--studio-mint);
@@ -1165,6 +1165,7 @@ h2 {
   }
   .brand img {
     width: 22px;
+    height: auto;
   }
   .intelligence-hero {
     height: auto;

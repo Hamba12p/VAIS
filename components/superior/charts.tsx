@@ -9,7 +9,7 @@ export function ProgressRing({ value }: { value:number }) {
 export function ActivityStrip({ rows }: { rows:{day:string;total:number}[] }) {
   const days = activityDays(rows);
   return <div><svg viewBox="0 0 300 170" className="max-h-44 w-full" role="img" aria-label="Activity across the last twelve weeks">
-    {days.map((day,i) => <rect key={day.day} x={Math.floor(i/7)*25} y={(i%7)*24} width="19" height="18" rx="3" fill={day.total ? 'var(--s-accent)' : 'var(--s-border)'} opacity={day.total ? Math.min(1,0.3+day.total*0.1) : 0.4}><title>{day.day}: {day.total} events</title></rect>)}
+    {days.map((day,i) => <rect key={day.day} x={Math.floor(i/7)*25} y={(i%7)*24} width="19" height="18" rx="3" fill={day.total ? 'var(--s-accent)' : 'var(--s-border)'} opacity={day.total ? Math.min(1,0.3+day.total*0.1) : 0.4}><title>{`${day.day}: ${day.total} events`}</title></rect>)}
   </svg><p className="mt-3 text-sm text-[var(--s-muted)]">{days.reduce((sum,d)=>sum+d.total,0)} events in the last 84 days. Oldest week on the left.</p></div>;
 }
 export function HealthRing({score}:{score:number|null}) {

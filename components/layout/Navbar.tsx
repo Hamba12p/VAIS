@@ -33,8 +33,8 @@ export function Navbar() {
           <Image
             src="/brand/svg/vais-v-mono-white.svg"
             alt=""
-            width={32}
-            height={35}
+            width={1000}
+            height={750}
             priority
           />
           <span>
