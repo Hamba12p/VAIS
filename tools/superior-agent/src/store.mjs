@@ -56,6 +56,19 @@ export function patchState(ref,patch) {
   const release=lock(`session:${ref}`);if(!release) return false;
   try {const current=readJson(sessionFile(ref));if(!current) return false;writeJson(sessionFile(ref),{...current,...patch});return true;}finally{release();}
 }
+export function markRemoteClosed(agent,sessionId) {
+  const dir=path.join(profileRoot(),'sessions');
+  if(!fs.existsSync(dir))return;
+  for(const name of fs.readdirSync(dir)) {
+    if(!/^[a-f0-9-]{36}\.json$/.test(name))continue;
+    const ref=name.slice(0,-5);
+    let state;
+    try {state=readJson(sessionFile(ref));}catch{continue;}
+    if(state?.agent!==agent||state.remoteSessionId!==sessionId)continue;
+    if(!state.closed&&!patchState(ref,{closed:true}))throw new Error('Session state is busy');
+    return;
+  }
+}
 export function ignored(root) {
   let cursor=path.resolve(root);
   while(true) {if(fs.existsSync(path.join(cursor,'.superior-ignore'))) return true;const parent=path.dirname(cursor);if(parent===cursor) return false;cursor=parent;}
