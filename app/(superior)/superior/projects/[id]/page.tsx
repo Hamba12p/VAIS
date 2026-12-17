@@ -51,7 +51,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const tabs = [
     ['Items', href({})], ['Activity', href({ tab: 'activity' })], ['Infrastructure', base + '/assets'],
     ['Sessions', base + '/sessions'], ['Communications', base + '/comms'],
-    ['Operations', base + '/operations'], ['Settings', base + '/settings'],
+    ['Source context', base + '/context'], ['Operations', base + '/operations'], ['Settings', base + '/settings'],
   ];
   return <div className="space-y-8"><WorkspaceNav />
     <div><p className="mb-2 text-sm text-[var(--s-muted)]">{project.data.status}{project.data.due_on && ' · Due ' + project.data.due_on}</p><h1 className="break-words text-4xl">{project.data.name}</h1><p className="mt-4 max-w-3xl whitespace-pre-wrap text-[var(--s-muted)]">{project.data.description}</p></div>

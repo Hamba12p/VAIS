@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import { gatewaySchemas } from './gateway-schema';
+import { repositoryContextSchema } from './context';
 export const factsSchema=z.object({
   observed_at:z.string().datetime(),readme:z.string().max(4000),dependencies:z.array(z.string().max(250)).max(200),
   tree:z.array(z.string().max(500)).max(100),ci_files:z.array(z.string().max(300)).max(100),deploy_files:z.array(z.string().max(100)).max(30),
   env_names:z.array(z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/)).max(200),
+  remotes:z.array(z.object({name:z.string().max(200),remote:z.string().max(2048)}).strict()).max(12).optional(),
   git:z.object({head:z.string().nullable(),branch:z.string().max(200),changed_files:z.number().int().min(0).nullable(),diff_stat:z.string().max(6000).nullable(),commit_count:z.number().int().min(0).nullable()}).strict(),
-  truncated:z.boolean(),errors:z.array(z.string().max(150)).max(20),
+  truncated:z.boolean(),errors:z.array(z.string().max(150)).max(20),context:repositoryContextSchema.optional(),
 }).strict();
 export const discoveryInput=gatewaySchemas.start_session.extend({facts:factsSchema,host_session_id:z.string().min(1).max(256),presence:z.boolean().optional()}).strict();
 export function detectedAssets(facts:z.infer<typeof factsSchema>) {

@@ -42,7 +42,7 @@ test('sentinel finds bounded roots, respects ignore and recovers idle sessions w
   const root=temporary(t);const home=process.env.SUPERIOR_HOME;const token=process.env.SUPERIOR_TOKEN_CODEX;const fetchBefore=globalThis.fetch;
   process.env.SUPERIOR_HOME=path.join(root,'profile');process.env.SUPERIOR_TOKEN_CODEX='spr_codex_'+'x'.repeat(43);
   const requests:Record<string,any>[]=[];
-  globalThis.fetch=async(_url,init)=>{requests.push(JSON.parse(String(init?.body)));return Response.json({data:{ok:true}});};
+  globalThis.fetch=async(_url,init)=>{const body=JSON.parse(String(init?.body));requests.push(body);return Response.json({data:body.tool==='end_session'?{session_id:body.arguments.session_id,handoff_id:randomUUID()}:{ok:true}});};
   try {
     const repo=path.join(root,'repo');fs.mkdirSync(repo);execFileSync('git',['init',repo],{stdio:['ignore','ignore','inherit']});
     assert.deepEqual(findRepositories([repo]).roots,[repo]);fs.writeFileSync(path.join(repo,'.superior-ignore'),'');assert.deepEqual(findRepositories([repo]).roots,[]);fs.unlinkSync(path.join(repo,'.superior-ignore'));

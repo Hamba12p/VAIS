@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
 const destinations = [
+  { id: 'atlas', label: 'Living atlas', href: '/superior/atlas', group: 'Overview', symbol: '◎' },
   { id: 'home', label: 'Command centre', href: '/superior', group: 'Overview', symbol: '◈' },
   { id: 'new', label: 'New project', href: '/superior/projects/new', group: 'Work', symbol: '+' },
   { id: 'review', label: 'Review inbox', href: '/superior/review', group: 'Work', symbol: '✓' },

@@ -12,7 +12,8 @@
     "superior-sentinel": "bin/superior-sentinel.mjs",
     "superior-doctor": "bin/superior-doctor.mjs"
     ,"superior-codex": "bin/superior-codex.mjs",
-    "superior-tool": "bin/superior-tool.mjs"
+    "superior-tool": "bin/superior-tool.mjs",
+    "superior-context": "bin/superior-context.mjs"
   },
   "files": [
     "bin",

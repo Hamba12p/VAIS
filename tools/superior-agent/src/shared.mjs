@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
 const patterns = [
+  // Match the database guard even when a credential-shaped marker is embedded in a longer string.
+  /(?:sb_secret_[A-Za-z0-9_-]{16,}|github_pat_[A-Za-z0-9_]{16,}|gh[pousr]_[A-Za-z0-9]{16,}|sk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}|AKIA[A-Z0-9]{16}|eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,})/g,
+  /\b(?:https?|postgres(?:ql)?|mysql|redis|mongodb(?:\+srv)?):\/\/[^\s/@]+:[^\s/@]+@[^\s]+/gi,
   /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)/g,
   /\b(?:sb_secret_|github_pat_|gh[pousr]_|sk-(?:ant-|proj-)?|sk_(?:live|test)_)[A-Za-z0-9_-]{16,}/g,
   /\bAKIA[A-Z0-9]{16}\b/g,

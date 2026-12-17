@@ -1,5 +1,15 @@
 # Superior delivery status
 
+## Context and Atlas update, 17 December 2026
+
+The comprehensive setup review found 53 hosted project records but only one structured work item, 16 missing descriptions, shallow source capture, and a stopped workstation sentinel. Both scoped agent gateways responded. Hosted anonymous denial, signup settings, owner binding and RLS flags passed fresh read-only checks; recent daily scheduler leases were present.
+
+Implemented bounded source context, named-remote evidence, a repeatable context-sync CLI, richer agent briefs, project source pages and an interactive workspace Atlas. Documented checkboxes remain candidates with a real owner acceptance action. Queue processing no longer lets deferred or unresolved entries consume its delivery batch; queued closure now requires a matching handoff receipt. Private host directories are excluded and checkout identity is not fabricated after failed Git reads.
+
+See [CONTEXT.md](CONTEXT.md) for the capture, delivery, privacy and coverage contracts. The original phase notes below are historical acceptance records, not current deployment or workstation health claims.
+
+The update is deployed. All 56 distinct captured repository identities were accepted, with 191 document excerpts and 73 work candidates; 39 empty profiles were enriched. The final live doctor check passed. Five checkout candidates remain unavailable and actual owner MFA UI acceptance remains open. Full counts and verification scope are in [CONTEXT-REVIEW.md](CONTEXT-REVIEW.md).
+
 ## Phase 1: foundation and security
 
 Implementation: isolated route layout, Supabase server/browser clients, verified session refresh, owner checks, password authentication, optional TOTP, RLS-protected base tables, typed client, owner seed, migration runner, local isolation tests and setup documentation.

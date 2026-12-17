@@ -31,6 +31,7 @@ export default async function Superior({ searchParams }: { searchParams:Promise<
   const verifiedWeight=portfolio.data.reduce((sum,p)=>sum+Number(p.verified_weight),0);
   const snapshotAt=new Date().toISOString();
   return <div className="space-y-8"><WorkspaceNav />
+    <a href="/superior/atlas" className="s-atlas-record flex flex-wrap items-center justify-between gap-4"><span><span className="s-eyebrow">Explore your programs</span><strong className="text-xl">Open the living atlas</strong><span className="mt-2 block text-sm text-[var(--s-muted)]">Source context, functions, activity, work and risks across your workspace.</span></span><span aria-hidden="true" className="text-3xl">↗</span></a>
     <AgentsNow initial={agents.data}/>
     <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="mb-2 text-sm text-[var(--s-muted)]">{localDay()} · {portfolio.count ?? 0} projects</p><h1 className="text-4xl">Command centre</h1></div><a href="/superior/projects/new" className={buttonClass}>New project</a></div>
     <WorkspaceRefresh snapshotAt={snapshotAt} />

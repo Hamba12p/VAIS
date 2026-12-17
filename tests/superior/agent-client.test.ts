@@ -73,7 +73,7 @@ test('offline queue retries registration then maps dependent events without stor
     await new Promise<void>(resolve=>server.listen(0,'127.0.0.1',resolve));const address=server.address() as {port:number};
     ensureStore();writeJson(path.join(root,'config.json'),{url:`http://127.0.0.1:${address.port}`});
     const ref=randomUUID();writeJson(sessionFile(ref),{ref,root,remoteSessionId:null});
-    const registration=enqueue('codex',ref,'discover',{idempotency_key:randomUUID()});
+    const registration=enqueue('codex',ref,'discover',{idempotency_key:randomUUID(),repo:{root_commit_sha:null,remote:'',local_path_hash:'a'.repeat(64)}});
     enqueue('codex',ref,'log',{kind:'hook.stop',summary:'Captured fixture'});
     assert.equal((await flush()).sent,0);assert.equal(received.length,0);
     const queued=fs.readdirSync(path.join(root,'spool')).map(name=>fs.readFileSync(path.join(root,'spool',name),'utf8')).join('');assert.ok(!queued.includes(token));

@@ -19,6 +19,7 @@
 		"superior:owner": "powershell -NoProfile -File scripts/superior/setup-owner.ps1",
 		"superior:init": "node scripts/superior/init.mjs",
 		"superior:doctor": "node tools/superior-agent/bin/superior-doctor.mjs",
+		"superior:context": "node tools/superior-agent/bin/superior-context.mjs",
 		"superior:budget": "node scripts/superior/budget.mjs",
 		"superior:test:browser": "playwright test --config playwright.superior.config.ts",
 		"superior:verify-live": "node scripts/superior/verify-live.mjs",

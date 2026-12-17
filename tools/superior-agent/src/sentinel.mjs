@@ -11,19 +11,20 @@ export function heartbeat(cwd=process.cwd()) {
   writeJson(path.join(dir,`${digest(path.resolve(cwd))}.json`),{cwd:path.resolve(cwd),observed_at:new Date().toISOString()});
 }
 export function findRepositories(roots,{maxDirectories=2000,maxDepth=4}={}) {
-  const found=[];let visited=0;
-  const excluded=new Set(['node_modules','.git','.next','dist','build','.venv','AppData','$RECYCLE.BIN','System Volume Information']);
+  const found=[];let visited=0;let depthLimited=0;const inaccessible=[];const seen=new Set();
+  const excluded=new Set(['node_modules','.git','.next','dist','build','.venv','AppData','$RECYCLE.BIN','System Volume Information','vendor','Windows','Program Files','Program Files (x86)']);
   function walk(dir,depth) {
     if(++visited>maxDirectories||ignored(dir))return;
     try {
       if(fs.lstatSync(dir).isSymbolicLink())return;
+      const real=fs.realpathSync(dir);const identity=process.platform==='win32'?real.toLowerCase():real;if(seen.has(identity))return;seen.add(identity);
       if(fs.existsSync(path.join(dir,'.git'))){found.push(dir);return;}
-      if(depth>=maxDepth)return;
-      for(const entry of fs.readdirSync(dir,{withFileTypes:true}))if(entry.isDirectory()&&!entry.isSymbolicLink()&&!excluded.has(entry.name))walk(path.join(dir,entry.name),depth+1);
-    }catch{}
+      if(depth>=maxDepth){depthLimited++;return;}
+      for(const entry of fs.readdirSync(dir,{withFileTypes:true}))if(entry.isDirectory()&&!entry.isSymbolicLink()&&!entry.name.startsWith('.')&&!excluded.has(entry.name))walk(path.join(dir,entry.name),depth+1);
+    }catch{inaccessible.push(dir);}
   }
   for(const root of roots.slice(0,20))walk(path.resolve(root),0);
-  return {roots:found,visited,truncated:visited>maxDirectories};
+  return {roots:found,visited,depthLimited,inaccessible,truncated:visited>maxDirectories||roots.length>20};
 }
 export async function tick({now=Date.now()}={}) {
   const settings=config();if(!settings||settings.paused)return {paused:true};
@@ -36,13 +37,22 @@ export async function tick({now=Date.now()}={}) {
     for(const name of fs.readdirSync(beats).filter(n=>/^[a-f0-9]{64}\.json$/.test(n)).slice(0,100)) {
       const file=path.join(beats,name);try{const beat=readJson(file);if(beat?.cwd&&!ignored(beat.cwd))candidates.add(beat.cwd);fs.unlinkSync(file);}catch{}
     }
-    if(now-(old.last_scan??0)>=300000)for(const dir of findRepositories(settings.roots??[]).roots)candidates.add(dir);
-    for(const dir of [...candidates].slice(0,50)) {
+    const scanDue=now-(old.last_scan??0)>=300000;
+    let repositoryRoots=old.repository_roots??[];let scanTruncated=old.scan_truncated??false;
+    if(scanDue){
+      const scans=(settings.roots??[]).slice(0,20).map(dir=>findRepositories([dir],{maxDepth:Math.min(8,Math.max(1,Number(settings.scanDepth)||4)),maxDirectories:Math.min(12000,Math.max(100,Number(settings.scanDirectoryLimit)||2000))}));
+      repositoryRoots=[...new Set(scans.flatMap(scan=>scan.roots))].slice(0,2000);scanTruncated=scans.some(scan=>scan.truncated)||(settings.roots??[]).length>20;
+    }
+    for(const dir of repositoryRoots)candidates.add(dir);
+    const ordered=[...candidates].sort();const cursor=Number(old.scan_cursor??0)%Math.max(1,ordered.length);const selected=[...ordered.slice(cursor),...ordered.slice(0,cursor)].slice(0,8);
+    for(const dir of selected) {
       const capture=captureRepository(dir);if(!capture)continue;
       const cacheFile=path.join(root,'cache',`presence-${capture.fingerprint}.json`);const previous=readJson(cacheFile);
-      if(!previous||previous.head!==capture.facts.git.head||now-previous.at>3600000) {
-        const key=randomUUID();enqueue(settings.discoveryAgent??'codex',null,'discover',{repo:capture.repo,branch:capture.branch,facts:capture.facts,presence:true,host_session_id:'sentinel-presence',idempotency_key:key},key);
-        writeJson(cacheFile,{head:capture.facts.git.head,at:now});discovered++;
+      const receipt=readJson(path.join(root,'cache',`discovery-${capture.fingerprint}.json`));const primary=receipt?.primary_root;
+      if(primary&&primary!==dir&&fs.existsSync(primary)&&!ignored(primary)&&(primary.length<dir.length||(primary.length===dir.length&&primary.localeCompare(dir)<0)))continue;
+      if(!previous||previous.head!==capture.facts.git.head||previous.context_digest!==capture.facts.context?.digest||now-previous.at>3600000) {
+        const key=randomUUID();enqueue(settings.discoveryAgent??'codex',null,'discover',{repo:capture.repo,branch:capture.branch,facts:capture.facts,presence:true,host_session_id:'sentinel-presence',idempotency_key:key},key,dir);
+        writeJson(cacheFile,{head:capture.facts.git.head,context_digest:capture.facts.context?.digest,at:now});discovered++;
       }
     }
     for(const name of fs.readdirSync(path.join(root,'sessions')).filter(n=>/^[a-f0-9-]{36}\.json$/.test(n))) {
@@ -56,7 +66,7 @@ export async function tick({now=Date.now()}={}) {
       patchState(state.ref,{recoveryQueuedAt:new Date(now).toISOString()});recovered++;
     }
     const delivery=await flush();
-    writeJson(statusFile,{pid:process.pid,at:new Date(now).toISOString(),last_scan:now-(old.last_scan??0)>=300000?now:old.last_scan,discovered,recovered,...delivery});
+    writeJson(statusFile,{pid:process.pid,at:new Date().toISOString(),repository_roots:repositoryRoots,scan_truncated:scanTruncated,scan_cursor:ordered.length?(cursor+selected.length)%ordered.length:old.scan_cursor??0,last_scan:scanDue?now:old.last_scan,discovered,recovered,...delivery});
     return {discovered,recovered,...delivery};
   }finally{release();}
 }

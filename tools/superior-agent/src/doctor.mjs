@@ -23,10 +23,16 @@ export async function doctor({live=true}={}) {
   }
   try{const active=execFileSync('git',['config','--global','--path','--get','core.hooksPath'],{encoding:'utf8',windowsHide:true}).trim();add('Git hook chain',path.resolve(active)===path.join(root,'git-hooks')&&Boolean(readJson(path.join(root,'git-hooks.json'))),'Global chain configuration');}catch{add('Git hook chain',false,'Not installed');}
   const state=readJson(path.join(root,'sentinel.json'));add('sentinel heartbeat',Boolean(state&&Date.now()-Date.parse(state.at)<120000),state?.at??'No successful cycle recorded');
-  for(const name of ['spool','dead-letter']) {let count=0;try{count=fs.readdirSync(path.join(root,name)).filter(n=>n.endsWith('.jsonl')).length;}catch{}add(name,name!=='dead-letter'||count===0,`${count} queued entries`);}
+  for(const name of ['spool','dead-letter']) {
+    let count=0;let oldest=0;let failed=0;let held=0;
+    try{for(const file of fs.readdirSync(path.join(root,name)).filter(n=>n.endsWith('.jsonl'))){count++;const entry=readJson(path.join(root,name,file));if(['EXCLUDED_LOCAL_STATE','NO_REPOSITORY_CONTEXT','REPLACED_BY_SANITISED_SNAPSHOT','SUPERSEDED_BY_ACCEPTED_SNAPSHOT'].includes(entry?.last_error)){held++;continue;}if(entry?.last_error)failed++;const age=Date.now()-Date.parse(entry?.created_at);if(Number.isFinite(age))oldest=Math.max(oldest,age);}}catch{}
+    add(name,name==='dead-letter'?count===held:oldest<3600000,`${count-held} active entries; ${held} retained locally (excluded, unmatched or superseded); ${failed} delivery errors; oldest active ${Math.floor(oldest/60000)} minutes`);
+  }
+  const contextSync=readJson(path.join(root,'context-sync.json'));
+  add('repository context',Boolean(contextSync?.mode==='apply'&&contextSync.summary?.queued===0),contextSync?`Last ${contextSync.mode}: ${contextSync.summary?.scanned??0} checkouts; ${contextSync.summary?.accepted??0} accepted; ${contextSync.summary?.queued??0} queued. ${contextSync.observed_at}`:'No repository context sync recorded');
   add('pause',!settings?.paused,settings?.paused?'Telemetry is paused':'Telemetry is enabled');
   if(process.platform==='win32') {
-    try{execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Get-ScheduledTask -TaskName 'Superior Sentinel' | Select-Object -ExpandProperty State"],{windowsHide:true,stdio:['ignore','pipe','ignore']});add('logon task',true,'Registered for current-user operation');}catch{add('logon task',false,'Scheduled task is absent or inaccessible');}
+    try{const taskState=execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop'; Get-ScheduledTask -TaskName 'Superior Sentinel' | Select-Object -ExpandProperty State"],{encoding:'utf8',timeout:15000,windowsHide:true,stdio:['ignore','pipe','ignore']}).trim();add('logon task',taskState==='Running',`Scheduled task state: ${taskState}`);}catch{add('logon task',false,'Scheduled task is absent, inaccessible or query timed out');}
   }
   return {ok:checks.every(c=>c.ok),checks,hostTrust:'Codex /hooks trust and native-agent execution are separate acceptance checks.'};
 }
