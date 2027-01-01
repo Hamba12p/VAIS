@@ -27,7 +27,7 @@ export function Hero() {
         </div>
         <div className="hero-copy commercial-hero-copy">
           <p className="eyebrow hero-label">
-            VAIS / Applied intelligence systems
+            VAIS Applied Intelligence Systems
           </p>
           <h1>
             Intelligent systems
@@ -35,10 +35,10 @@ export function Hero() {
             <span className="serif-accent">for complex organisations.</span>
           </h1>
           <p className="hero-description">
-            We design resilient software, data infrastructure and applied AI
-            around the way organisations actually work. From field operations
-            to institutional decisions, we help turn fragmented processes into
-            dependable, human-centred systems.
+            We build government-facing, fintech and AI platforms and deliver
+            IT services for Ugandan institutions and communities. Our systems
+            are designed for real operating conditions, from connected
+            workspaces to feature phones.
           </p>
           <div className="hero-actions">
             <Link href="/contact" className="studio-button mint-button">

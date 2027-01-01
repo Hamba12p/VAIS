@@ -7,7 +7,7 @@ import { AtlasMark } from "@/components/ui/AtlasMark";
 export const metadata: Metadata = {
   title: "The practice",
   description:
-    "An independent applied intelligence practice in Makerere, Kampala. Systems shaped by real operating conditions.",
+    "VAIS Applied Intelligence Systems builds government-facing, fintech and AI platforms and delivers IT services for Ugandan institutions and communities.",
 };
 export default function AboutPage() {
   return (
@@ -21,9 +21,10 @@ export default function AboutPage() {
         </h1>
         <div className="page-heading-bottom">
           <p>
-            VAIS is an independent applied-intelligence practice. We work at the
-            intersection of institutional challenges, thoughtful architecture
-            and the realities of implementation.
+            VAIS Applied Intelligence Systems is a Kampala-based technology
+            company operating since 2021. We build government-facing, fintech
+            and AI platforms for Ugandan institutions and communities, and
+            deliver IT services.
           </p>
           <span className="eyebrow">00.3476° N / 32.5825° E</span>
         </div>
@@ -38,7 +39,7 @@ export default function AboutPage() {
           className="object-cover"
         />
         <div className="studio-container">
-          <span className="eyebrow">VAIS / Makerere, Kampala</span>
+          <span className="eyebrow">VAIS / Kampala, Uganda</span>
           <p>
             Complexity is the terrain.
             <br />
@@ -65,10 +66,11 @@ export default function AboutPage() {
               day before deciding what to build.
             </p>
             <p>
-              Based in Makerere, Kampala, we bring local operating conditions
-              into the architecture. A connection can drop. An existing tool may
-              still be useful. A decision may need a second pair of eyes. Those
-              details deserve room in the design.
+              Based in Kampala, we bring local operating conditions into the
+              architecture. We build for web, mobile, desktop and USSD,
+              including offline workflows and feature-phone access. A
+              connection can drop, and those conditions deserve room in the
+              design.
             </p>
             <p>
               Our portfolio spans working implementations, active development

@@ -67,7 +67,7 @@ export function ContactExperience() {
               {company.email}
               <ArrowUpRight size={18} />
             </a>
-            <a href="tel:+256704758195">+256 704 758 195</a>
+            <a href={company.phoneHref}>{company.phonePrimary}</a>
             <p>{company.address}</p>
           </div>
         </div>
