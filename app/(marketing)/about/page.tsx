@@ -79,6 +79,9 @@ export default function AboutPage() {
               conversation.
             </p>
           </div>
+          <Link href="/#track-record" className="text-link">
+            Explore our track record <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </TerrainReveal>
       </section>
       <section className="approach-section section-space">

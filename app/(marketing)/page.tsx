@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { IntelligenceExplorer } from "@/components/home/IntelligenceExplorer";
 import { SelectedDossiers } from "@/components/home/SelectedDossiers";
+import { TrackRecord } from "@/components/home/TrackRecord";
 import { TerrainReveal } from "@/components/ui/TerrainReveal";
 import { AtlasMark } from "@/components/ui/AtlasMark";
 
@@ -110,6 +111,7 @@ export default function Home() {
           <p className="service-footnote">Scope, delivery dates and commercial terms are agreed before work begins.</p>
         </div>
       </section>
+      <TrackRecord />
       <SelectedDossiers />
       <IntelligenceExplorer />
       <section className="studio-container section-space principles-section">

@@ -9,6 +9,7 @@ import "@/styles/signal-accents.css";
 import "@/styles/dimensional.css";
 import "@/styles/inquiry.css";
 import "@/styles/field-journal.css";
+import "@/styles/track-record.css";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return <>
