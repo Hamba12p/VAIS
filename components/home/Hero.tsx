@@ -25,26 +25,27 @@ export function Hero() {
           </span>
           <span className="hero-edition">Kampala, Uganda / 00.3476° N</span>
         </div>
-        <div className="hero-copy">
+        <div className="hero-copy commercial-hero-copy">
           <p className="eyebrow hero-label">
             VAIS / Applied intelligence systems
           </p>
           <h1>
-            The intelligence
+            Intelligent systems
             <br />
-            <span className="serif-accent">beneath.</span>
+            <span className="serif-accent">for complex organisations.</span>
           </h1>
           <p className="hero-description">
-            We turn institutional complexity into
-            <br className="desktop-break" /> systems of clarity, resilience and
-            possibility.
+            We design resilient software, data infrastructure and applied AI
+            around the way organisations actually work. From field operations
+            to institutional decisions, we help turn fragmented processes into
+            dependable, human-centred systems.
           </p>
           <div className="hero-actions">
-            <Link href="/work" className="studio-button mint-button">
-              Explore our systems <ArrowUpRight size={18} />
+            <Link href="/contact" className="studio-button mint-button">
+              Discuss your workflow <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
-            <Link href="/contact" className="hero-secondary">
-              Start a conversation <ArrowUpRight size={16} />
+            <Link href="/work" className="hero-secondary">
+              Explore our work <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

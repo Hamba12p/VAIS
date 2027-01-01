@@ -1299,3 +1299,8 @@
     transform: none;
   }
 }
+
+.enquiry-consent { display: grid; gap: 10px; line-height: 1.55; }
+.enquiry-form .enquiry-consent-label { display: flex; align-items: flex-start; gap: 12px; color: #26382a; font-size: 14px; letter-spacing: normal; }
+.enquiry-consent-label input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: #34663d; }
+.enquiry-consent-label input:focus-visible { outline: 2px solid #34663d; outline-offset: 3px; }

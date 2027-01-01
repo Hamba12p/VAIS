@@ -91,22 +91,27 @@ export default function AboutPage() {
               </h2>
             </div>
           </div>
-          <div className="approach-grid">
+          <div className="approach-grid engagement-grid">
             {[
               [
                 "01",
-                "Understand the conditions",
+                "Discovery: understand the conditions",
                 "Map the people, decisions, infrastructure and constraints. Agree on the problem before designing the solution.",
               ],
               [
                 "02",
-                "Make the architecture legible",
+                "Design: make the architecture legible",
                 "Define the system boundaries, evidence flows and responsibilities. Make the trade-offs visible.",
               ],
               [
                 "03",
-                "Build, examine, refine",
+                "Build and test",
                 "Develop against the agreed use case. Test assumptions, document limits and use feedback to shape the next step.",
+              ],
+              [
+                "04",
+                "Handover and support",
+                "Review the agreed acceptance criteria, document the system and its responsibilities, and agree any training, maintenance or ongoing support before closeout.",
               ],
             ].map(([n, title, copy]) => (
               <TerrainReveal key={n}>
