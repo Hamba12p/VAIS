@@ -35,7 +35,7 @@ const lenses = [
   {
     label: "Progress",
     title: "Show the work as it stands.",
-    copy: "The collection includes deployed work, projects in development, prototypes and blueprints. Those labels describe different stages. A proposal deserves curiosity; it also needs to be recognised as a proposal.",
+    copy: "The collection includes project studies, projects in development, prototypes and blueprints. Those labels describe different stages. A proposal deserves curiosity; it also needs to be recognised as a proposal.",
     link: "/work#portfolio-status",
     action: "Read the portfolio mix",
     metric: String(projects.length),
@@ -99,7 +99,7 @@ export function CompanyCompass() {
           <div id="portfolio-status" className="portfolio-status">
             {(
               [
-                ["deployed", "Deployed"],
+                ["study", "Project study"],
                 ["in-development", "In development"],
                 ["prototype", "Prototype"],
                 ["blueprint", "Blueprint"],

@@ -9,9 +9,9 @@ const milestones = [
     title: "Platforms listed",
     context: "Government Digital Registry",
     records: [
-      { name: "IPSAS", detail: "AI-assisted patent examination." },
-      { name: "UGADON", detail: "Digital donation and crowdfunding platform." },
-      { name: "Crop Circles", detail: "Digital agriculture, including USSD and SMS." },
+      { name: "IPSAS", detail: "Proposed AI-assisted patent examination and prior art review." },
+      { name: "UGADON", detail: "Giving concept designed for mobile money and USSD." },
+      { name: "Crop Circles", detail: "Agricultural marketplace designed for USSD and SMS." },
     ],
     boundary: "Registry listing does not constitute government procurement or endorsement.",
   },
@@ -22,7 +22,7 @@ const milestones = [
     context: "Awarded opportunities",
     records: [
       { name: "PLU Dashboard", detail: "Tender won." },
-      { name: "XELRA by Dreniak", detail: "Tender won." },
+      { name: "XELRA by Dreniak", detail: "Tender won. Pre-production." },
     ],
     boundary: "Tender result; contract signature and delivery are separate milestones.",
   },
@@ -44,12 +44,12 @@ const development = [
   {
     name: "UGEMS",
     stage: "Showcase submission",
-    detail: "Offline-first school management system submitted to the Government Digital Registry Showcase. Not counted among the three registry listings above.",
+    detail: "Phase 1 foundation for offline-first school management, submitted to the Government Digital Registry Showcase. Deployment is unverified. Not counted among the three registry listings above.",
   },
   {
     name: "Finny",
     stage: "Hackathon submission",
-    detail: "A co-developed lending platform designed for USSD access on feature phones, submitted to the BoU@60 Hackathon. Launch planned for 2027.",
+    detail: "A co-developed lending prototype designed for USSD access on feature phones, submitted to the BoU@60 Hackathon. The MVP simulates USSD sessions. Launch planned for 2027.",
   },
   {
     name: "PL-Meta",

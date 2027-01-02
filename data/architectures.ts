@@ -47,14 +47,14 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
     note: "Human approval remains the final boundary before delivery.",
   },
   ugems: {
-    summary: "A school can keep working while the national network waits.",
+    summary: "Phase 1 design for local records and later synchronisation.",
     nodes: [
       {
         id: "school",
         title: "School node",
         subtitle: "Electron · SQLCipher",
         detail:
-          "School records are encrypted locally with AES-256. Device-specific keys combine the EMIS identity, provisioning salt and hardware fingerprint.",
+          "The school record design starts with local storage so staff can work offline.",
         asset: "vault",
       },
       {
@@ -62,20 +62,20 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Sync agent",
         subtitle: "HMAC · Vector clocks",
         detail:
-          "The sync agent signs payloads with HMAC-SHA256. Vector clocks resolve conflicts when a school reconnects.",
+          "The proposed sync agent would reconcile changes when the school reconnects.",
         asset: "network",
       },
       {
         id: "national",
-        title: "National cloud",
+        title: "Proposed reporting service",
         subtitle: "FastAPI · PostgreSQL RLS",
         detail:
-          "The national backend receives synchronised school data. PostgreSQL Row-Level Security provides the cloud-side data boundary.",
+          "The design includes a reporting service for synchronised records.",
         asset: "cloud",
       },
     ],
     connections: ["Signed payloads", "When connected"],
-    note: "Offline operation belongs to the school node; synchronisation resumes with connectivity.",
+    note: "The Phase 1 foundation was submitted to the GDR Showcase.",
   },
   ugadon: {
     summary: "Identity, campaign trust and administrator judgement.",
@@ -83,9 +83,9 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
       {
         id: "identity",
         title: "Identity checks",
-        subtitle: "NIRA · URSB",
+        subtitle: "Proposed checks",
         detail:
-          "The blueprint connects national identity and business registration checks to campaign onboarding.",
+          "Campaign organisers would supply identity or registration evidence for review.",
         asset: "vault",
       },
       {
@@ -93,7 +93,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Campaign trust",
         subtitle: "Trust Index · Fraud signals",
         detail:
-          "Six weighted factors form the campaign Trust Index. Fraud detection is proposed at four points in the donation lifecycle.",
+          "The proposal includes checks to flag campaigns for human review.",
         asset: "compute",
       },
       {
@@ -101,7 +101,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Human decisions",
         subtitle: "Review · Milestones",
         detail:
-          "Administrators review campaigns and milestone-based disbursement. Only human administrators can freeze or suspend accounts.",
+          "Reviewers would consider the evidence before approving a payment.",
         asset: "review",
       },
     ],
@@ -117,7 +117,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Document intake",
         subtitle: "Ingestion · NLP",
         detail:
-          "A dedicated service ingests patent documents. NLP extracts the technical specification for examination.",
+          "The proposed intake service would extract technical details from applications.",
         asset: "capture",
       },
       {
@@ -125,15 +125,15 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Prior-art analysis",
         subtitle: "Search · AI recommendations",
         detail:
-          "Separate services handle prior-art search and NLP analysis. The proposed AI layer provides recommendations to patent examiners.",
+          "Search tools would help examiners compare applications with prior art.",
         asset: "compute",
       },
       {
         id: "examiner",
         title: "Examiner judgement",
-        subtitle: "Workflow · ARIPO export",
+        subtitle: "Review and export",
         detail:
-          "Certified examiners retain decision authority. A separate export service prepares ARIPO-compatible packages when escalation is needed.",
+          "The design leaves decisions with examiners and includes an export option for further review.",
         asset: "review",
       },
     ],
@@ -269,14 +269,14 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
   },
   "nk-uzima": {
     summary:
-      "Local care records, resilient national sync, carefully scoped reporting.",
+      "Local records and proposed reporting workflows.",
     nodes: [
       {
         id: "care",
         title: "Offline care",
         subtitle: "React Native · SQLCipher",
         detail:
-          "The mobile app stores local records with AES-256 encryption. A separate USSD fallback supports feature phones through Africa's Talking.",
+          "The design includes offline records and proposed feature-phone access.",
         asset: "capture",
       },
       {
@@ -284,7 +284,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Resilient sync",
         subtitle: "FastAPI · Celery",
         detail:
-          "Background Celery tasks synchronise with Uganda's DHIS2 tracker API. Exponential backoff accommodates interrupted 3G connections.",
+          "The proposed reporting workflow would retry synchronisation after interruptions.",
         asset: "network",
       },
       {
@@ -292,7 +292,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "National reporting",
         subtitle: "DHIS2 · Scoped API",
         detail:
-          "DHIS2 receives national health data through its tracker API. A separate JWT-scoped, read-only reviewer API exposes reporting summaries without individual patient records.",
+          "The design includes a proposed DHIS2 connection and separate reporting summaries.",
         asset: "cloud",
       },
     ],
@@ -300,14 +300,14 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
     note: "External reviewer access is read-only and limited to reporting summaries.",
   },
   "crop-circles": {
-    summary: "A shared market, reached through the phone a farmer already has.",
+    summary: "Proposed market access for feature phones.",
     nodes: [
       {
         id: "channels",
         title: "Farmer access",
         subtitle: "Mobile · Web · USSD",
         detail:
-          "The blueprint includes mobile, web and feature-phone channels. USSD has a dedicated state-machine service that can scale independently.",
+          "The proposed marketplace includes web, mobile, USSD and SMS access.",
         asset: "capture",
       },
       {
@@ -315,7 +315,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Market intelligence",
         subtitle: "TimescaleDB · Redis",
         detail:
-          "PostgreSQL with TimescaleDB holds crop-price and weather time-series. Redis pub/sub handles bursts of price updates.",
+          "The design includes price and weather information for farmers.",
         asset: "compute",
       },
       {
@@ -323,7 +323,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Connected exchange",
         subtitle: "Marketplace · Mobile money",
         detail:
-          "The proposed services bring together peer-to-peer trade, logistics coordination and MTN or Airtel Mobile Money payments.",
+          "The proposal includes buyer matching, logistics and mobile money options.",
         asset: "network",
       },
     ],
@@ -339,7 +339,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Voter access",
         subtitle: "OTP · Faculty scope",
         detail:
-          "Students sign in with an OTP. Faculty-specific ballot access is enforced at both the API and database layers.",
+          "The design uses one-time codes and faculty-specific ballot access.",
         asset: "capture",
       },
       {
@@ -347,7 +347,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Separated ballots",
         subtitle: "Vote tokens · PostgreSQL",
         detail:
-          "Vote tokens are generated at submission and stored separately from identity records. The voter-to-choice linkage is not stored in plaintext.",
+          "The design separates vote tokens from identity records.",
         asset: "vault",
       },
       {
@@ -355,7 +355,7 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Election review",
         subtitle: "Tamper-evident audit logs",
         detail:
-          "Audit logs support post-election forensic review. The encrypted transaction layer is protected by audit logging.",
+          "The proposed audit log would support election review.",
         asset: "review",
       },
     ],
@@ -386,12 +386,12 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
         title: "Connected account",
         subtitle: "FastAPI · Mobile money",
         detail:
-          "Queued transactions reconcile after reconnection, with signature verification at the server. Parents top up through MTN or Airtel Mobile Money.",
+          "The blueprint proposes reconciliation after reconnection and mobile money top-ups for parents.",
         asset: "cloud",
       },
     ],
     connections: ["Local balance", "Signed reconciliation"],
-    note: "Blueprint: the default offline spending limit is UGX 10,000 per student per day.",
+    note: "The blueprint includes an offline spending limit.",
   },
   veripath: {
     summary:
@@ -495,6 +495,6 @@ export const architectureProfiles: Record<string, ArchitectureProfile> = {
       },
     ],
     connections: ["Transcribed context", "Retrieved context"],
-    note: "Sensitive content stays within local processing; cloud fallback depends on the applicable privacy constraints.",
+    note: "The design prioritises local processing for sensitive audio.",
   },
 };
