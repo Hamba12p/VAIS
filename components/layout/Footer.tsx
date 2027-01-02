@@ -43,7 +43,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom eyebrow">
           <span>
-            © {new Date().getFullYear()} VAIS. Applied Intelligence Systems.
+            © {new Date().getFullYear()} {company.fullName}.
           </span>
           <a href="#main-content">Back to top ↑</a>
           <span>Clarity is a competitive advantage.</span>

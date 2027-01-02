@@ -21,7 +21,7 @@ const entries = [
     slug: "ugems",
     sector: "Education infrastructure",
     title: "The school day goes on.",
-    note: "Continuity starts at the school, with or without a signal.",
+    note: "A Phase 1 design for offline school records, submitted to the GDR Showcase.",
     colour: "citron",
   },
   {

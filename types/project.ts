@@ -1,4 +1,4 @@
-export type ProjectStatus = 'deployed' | 'in-development' | 'blueprint' | 'prototype';
+export type ProjectStatus = 'study' | 'in-development' | 'blueprint' | 'prototype';
 
 export type CategoryKey =
   | 'civic-government'

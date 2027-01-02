@@ -59,7 +59,7 @@ export const featuredStories = [
   {
     slug: "ugems",
     headline: "The school comes first.",
-    copy: "Education records that stay useful when the connection drops. Designed from the school outwards.",
+    copy: "Phase 1 foundation for offline school records. Submitted to the GDR Showcase.",
   },
   {
     slug: "sentect",

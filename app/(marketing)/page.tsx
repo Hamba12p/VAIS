@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
 import { IntelligenceExplorer } from "@/components/home/IntelligenceExplorer";
 import { SelectedDossiers } from "@/components/home/SelectedDossiers";
+import { TrackRecord } from "@/components/home/TrackRecord";
 import { TerrainReveal } from "@/components/ui/TerrainReveal";
 import { AtlasMark } from "@/components/ui/AtlasMark";
 
@@ -59,6 +60,58 @@ export default function Home() {
           </Link>
         </TerrainReveal>
       </section>
+      <section className="approach-section section-space" id="services" aria-labelledby="services-heading">
+        <div className="studio-container">
+          <TerrainReveal>
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">02 / Work with VAIS</p>
+                <h2 id="services-heading">
+                  A practical path from <span className="serif-accent">problem to system.</span>
+                </h2>
+              </div>
+              <p className="service-intro">Start with a focused engagement, build against an agreed scope, or keep the systems you rely on working.</p>
+            </div>
+          </TerrainReveal>
+          <div className="approach-grid service-grid">
+            {[
+              {
+                number: "01",
+                title: "Systems Diagnostic",
+                description: "For disconnected information, duplicated work or unclear requirements. We map a priority workflow, identify bottlenecks and agree a practical implementation path.",
+                deliverable: "A workflow and risk map, prioritised requirements and an implementation estimate.",
+                cta: "Request a diagnostic",
+              },
+              {
+                number: "02",
+                title: "Custom Systems & Integration",
+                description: "For a workflow that needs dependable software. We design and build focused applications or integrations, test against agreed requirements and plan a controlled deployment.",
+                deliverable: "Scoped milestones, acceptance criteria, documented handover and training.",
+                cta: "Describe the system you need",
+              },
+              {
+                number: "03",
+                title: "Managed Support & Optimisation",
+                description: "For organisations that need deployed software to remain reliable and evolve. We agree support boundaries, triage issues and prioritise improvements.",
+                deliverable: "An agreed support scope, maintenance cadence and clearly defined responsibilities.",
+                cta: "Discuss ongoing support",
+              },
+            ].map(({ number, title, description, deliverable, cta }) => (
+              <TerrainReveal key={number}>
+                <span className="approach-number" aria-hidden="true">{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <p className="service-deliverable"><strong>What you receive:</strong> {deliverable}</p>
+                <Link href="/contact#send-enquiry" className="text-link">
+                  {cta} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              </TerrainReveal>
+            ))}
+          </div>
+          <p className="service-footnote">Scope, delivery dates and commercial terms are agreed before work begins.</p>
+        </div>
+      </section>
+      <TrackRecord />
       <SelectedDossiers />
       <IntelligenceExplorer />
       <section className="studio-container section-space principles-section">

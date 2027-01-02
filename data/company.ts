@@ -1,12 +1,13 @@
 export const company = {
   name: 'VAIS',
-  fullName: 'VAIS: Applied Intelligence Systems',
-  address: 'Makerere, Kampala, Uganda',
-  phonePrimary: '0704758195',
-  email: 'Vaistech@gmail.com',
+  fullName: 'VAIS Applied Intelligence Systems',
+  address: 'Kampala, Uganda',
+  phonePrimary: '+256 790 228 598',
+  phoneHref: 'tel:+256790228598',
+  email: 'vaisaisdev@gmail.com',
   tagline: 'Applied Intelligence Systems',
   description:
-    'VAIS has developed a portfolio of production-ready applied-intelligence systems engineered for government and institutional adoption. These solutions have been exercised locally for testing and refinement and are available for integration, certification, and operational deployment in partnership with public-sector stakeholders.',
+    'VAIS builds government-facing, fintech and AI platforms for Ugandan institutions and communities, and delivers IT services. We design for web, mobile, desktop and USSD, including offline and feature-phone use.',
   stats: [
     { value: '15', label: 'Systems Built' },
     { value: 'Ready', label: 'For Government Adoption' },

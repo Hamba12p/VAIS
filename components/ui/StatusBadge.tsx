@@ -3,7 +3,7 @@ const labels: Record<ProjectStatus, string> = {
   blueprint: "Blueprint",
   prototype: "Prototype",
   "in-development": "In development",
-  deployed: "Deployed",
+  study: "Project study",
 };
 export function StatusBadge({
   status,

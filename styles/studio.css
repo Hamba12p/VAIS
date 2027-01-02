@@ -1625,7 +1625,7 @@ h2 {
   border-radius: 50%;
   background: #809478;
 }
-.status-deployed > span {
+.status-study > span {
   background: #328552;
 }
 .status-in-development > span {
@@ -2283,4 +2283,28 @@ h2 {
   .contact-introduction h1 br:first-of-type {
     display: block;
   }
+}
+
+/* Commercial pathways: preserve the studio typography and material palette. */
+.commercial-hero-copy h1 {
+  font-size: clamp(54px, 6.2vw, 96px);
+  max-width: 920px;
+  text-wrap: balance;
+}
+.commercial-hero-copy .hero-description { max-width: 520px; }
+.service-intro { max-width: 330px; color: #30472f; line-height: 1.7; }
+.service-grid p, .engagement-grid p { color: #30472f; }
+.service-grid > div { display: flex; flex-direction: column; align-items: flex-start; }
+.service-grid .service-deliverable { margin-top: 18px; margin-bottom: 25px; }
+.service-grid .text-link { margin-top: auto; }
+.service-footnote { margin-top: 32px; font-size: 13px; color: #354b34; line-height: 1.6; }
+.engagement-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+@media (max-width: 1100px) {
+  .commercial-hero-copy h1 { font-size: clamp(48px, 7.2vw, 80px); }
+  .engagement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .commercial-hero-copy h1 { font-size: clamp(38px, 10.5vw, 62px); text-wrap: pretty; }
+  .commercial-hero-copy .hero-description { max-width: 330px; }
+  .engagement-grid { grid-template-columns: 1fr; }
 }
